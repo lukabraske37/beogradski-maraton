@@ -14,6 +14,21 @@ async function uzmiTrke() {
   return odgovor.data;
 }
 
+async function uzmiBrojPrijava() {
+  const odgovor = await baza.from("prijave").select("id");
+
+  if (odgovor.error) {
+    return null;
+  }
+
+  return odgovor.data.length;
+}
+
+async function dodajPrijavu(prijava) {
+  const odgovor = await baza.from("prijave").insert(prijava);
+  return odgovor.error;
+}
+
 
 function lepDatum(datum) {
   const delovi = datum.split("-");

@@ -87,15 +87,40 @@ function proveriFormu() {
 }
 
 
-forma.addEventListener("submit", function (e) {
+forma.addEventListener("submit", async function (e) {
   e.preventDefault();
 
   if (!proveriFormu()) {
     return;
   }
 
+  const prijava = {
+    ime: document.getElementById("ime").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    godina: Number(document.getElementById("godina").value),
+    trka_id: Number(izborTrke.value),
+    pol: uzmiPol(),
+    majica: document.getElementById("majica").checked
+  };
+
+  const dugme = document.getElementById("posalji");
+  dugme.disabled = true;
+
+  const greska = await dodajPrijavu(prijava);
+
+  if (greska) {
+    poruka.className = "greska";
+    poruka.textContent = "Nije sačuvano. Probaj ponovo.";
+    dugme.disabled = false;
+    return;
+  }
+
   poruka.className = "uspeh";
-  poruka.textContent = "Sve je dobro popunjeno!";
+  poruka.textContent = "Prijava je sačuvana!";
+
+  setTimeout(function () {
+    location.href = "prijave.html";
+  }, 1000);
 });
 
 document.getElementById("obrisi-sve").addEventListener("click", function () {

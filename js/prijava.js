@@ -20,6 +20,37 @@ async function pokreni() {
   if (link.get("trka")) {
     izborTrke.value = link.get("trka");
   }
+
+  if (link.get("izmeni")) {
+    await popuniZaIzmenu(link.get("izmeni"));
+  }
+}
+
+
+async function popuniZaIzmenu(id) {
+  const prijava = await uzmiPrijavu(id);
+
+  if (prijava == null) {
+    poruka.className = "greska";
+    poruka.textContent = "Ta prijava ne postoji.";
+    return;
+  }
+
+  document.getElementById("naslov").textContent = "Izmena prijave";
+  document.getElementById("id").value = prijava.id;
+  document.getElementById("ime").value = prijava.ime;
+  document.getElementById("email").value = prijava.email;
+  document.getElementById("godina").value = prijava.godina;
+  izborTrke.value = prijava.trka_id;
+
+  if (prijava.pol == "M") {
+    document.getElementById("pol-m").checked = true;
+  } else {
+    document.getElementById("pol-z").checked = true;
+  }
+
+  document.getElementById("majica").checked = prijava.majica;
+  document.getElementById("uslovi").checked = true;
 }
 
 
@@ -106,7 +137,14 @@ forma.addEventListener("submit", async function (e) {
   const dugme = document.getElementById("posalji");
   dugme.disabled = true;
 
-  const greska = await dodajPrijavu(prijava);
+  const id = document.getElementById("id").value;
+  let greska = null;
+
+  if (id == "") {
+    greska = await dodajPrijavu(prijava);
+  } else {
+    greska = await izmeniPrijavu(id, prijava);
+  }
 
   if (greska) {
     poruka.className = "greska";

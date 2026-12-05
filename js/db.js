@@ -24,8 +24,42 @@ async function uzmiBrojPrijava() {
   return odgovor.data.length;
 }
 
+async function uzmiSvePrijave() {
+  const odgovor = await baza.from("prijave").select("*, trke(naziv)").order("id");
+
+  if (odgovor.error) {
+    return null;
+  }
+
+  return odgovor.data;
+}
+
+async function uzmiPrijavu(id) {
+  const odgovor = await baza.from("prijave").select("*").eq("id", id);
+
+  if (odgovor.error) {
+    return null;
+  }
+
+  if (odgovor.data.length == 0) {
+    return null;
+  }
+
+  return odgovor.data[0];
+}
+
 async function dodajPrijavu(prijava) {
   const odgovor = await baza.from("prijave").insert(prijava);
+  return odgovor.error;
+}
+
+async function izmeniPrijavu(id, prijava) {
+  const odgovor = await baza.from("prijave").update(prijava).eq("id", id);
+  return odgovor.error;
+}
+
+async function obrisiPrijavu(id) {
+  const odgovor = await baza.from("prijave").delete().eq("id", id);
   return odgovor.error;
 }
 

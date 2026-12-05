@@ -510,6 +510,12 @@ th {
   display: none;
 }
 
+/* ---------- dugmad u tabeli ---------- */
+.akcije {
+  display: flex;
+  gap: 8px;
+}
+
 /* ---------- trke ---------- */
 .kada {
   color: var(--crvena);

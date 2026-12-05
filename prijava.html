@@ -19,9 +19,11 @@
 </header>
 
 <main>
-  <h1 class="centar">Prijava na trku</h1>
+  <h1 id="naslov" class="centar">Prijava na trku</h1>
 
   <form id="forma" class="form" novalidate>
+    <input type="hidden" id="id">
+
     <label>Ime i prezime
       <input type="text" id="ime">
       <small class="greska" id="greska-ime"></small>

@@ -486,3 +486,26 @@ th {
 .form .row .btn {
   flex: 1;
 }
+
+/* ---------- poruke i greske ---------- */
+.greska {
+  color: var(--crvena);
+  font-weight: 500;
+}
+
+.greska:empty {
+  display: none;
+}
+
+.uspeh {
+  color: var(--zelena);
+}
+
+#poruka {
+  text-align: center;
+  font-weight: 600;
+}
+
+#poruka:empty {
+  display: none;
+}

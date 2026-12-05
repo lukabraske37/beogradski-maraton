@@ -21,17 +21,20 @@
 <main>
   <h1 class="centar">Prijava na trku</h1>
 
-  <form id="forma" class="form">
+  <form id="forma" class="form" novalidate>
     <label>Ime i prezime
       <input type="text" id="ime">
+      <small class="greska" id="greska-ime"></small>
     </label>
 
     <label>E-mail
       <input type="text" id="email">
+      <small class="greska" id="greska-email"></small>
     </label>
 
     <label>Godina rođenja
       <input type="number" id="godina">
+      <small class="greska" id="greska-godina"></small>
     </label>
 
     <label>Trka
@@ -41,26 +44,32 @@
         <option value="2">Polumaraton</option>
         <option value="3">Trka od 5 km</option>
       </select>
+      <small class="greska" id="greska-trka"></small>
     </label>
 
     <fieldset>
       <legend>Pol</legend>
       <label class="inline"><input type="radio" name="pol" id="pol-m" value="M"> Muški</label>
       <label class="inline"><input type="radio" name="pol" id="pol-z" value="Ž"> Ženski</label>
+      <small class="greska" id="greska-pol"></small>
     </fieldset>
 
     <label class="inline"><input type="checkbox" id="majica"> Želim majicu (jedna veličina)</label>
 
     <label class="inline"><input type="checkbox" id="uslovi"> Prihvatam uslove učešća</label>
+    <small class="greska" id="greska-uslovi"></small>
 
     <div class="row">
-      <button type="submit" class="btn">Pošalji prijavu</button>
-      <button type="reset" class="btn ghost">Obriši sve</button>
+      <button type="submit" class="btn" id="posalji">Pošalji prijavu</button>
+      <button type="button" class="btn ghost" id="obrisi-sve">Obriši sve</button>
     </div>
+
+    <p id="poruka"></p>
   </form>
 </main>
 
 <footer class="site-footer">HZS 9.0 domaći zadatak · Beogradski maraton</footer>
 
+<script src="js/prijava.js"></script>
 </body>
 </html>

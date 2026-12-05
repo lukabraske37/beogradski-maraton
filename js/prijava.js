@@ -1,0 +1,84 @@
+const forma = document.getElementById("forma");
+const izborTrke = document.getElementById("trka");
+const poruka = document.getElementById("poruka");
+
+
+function uzmiPol() {
+  if (document.getElementById("pol-m").checked) {
+    return "M";
+  }
+
+  if (document.getElementById("pol-z").checked) {
+    return "Ž";
+  }
+
+  return "";
+}
+
+function obrisiGreske() {
+  document.getElementById("greska-ime").textContent = "";
+  document.getElementById("greska-email").textContent = "";
+  document.getElementById("greska-godina").textContent = "";
+  document.getElementById("greska-trka").textContent = "";
+  document.getElementById("greska-pol").textContent = "";
+  document.getElementById("greska-uslovi").textContent = "";
+  poruka.textContent = "";
+}
+
+function proveriFormu() {
+  obrisiGreske();
+  let sveJeDobro = true;
+
+  const ime = document.getElementById("ime").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const godina = Number(document.getElementById("godina").value);
+
+  if (ime.length < 3) {
+    document.getElementById("greska-ime").textContent = "Upiši ime i prezime.";
+    sveJeDobro = false;
+  }
+
+  if (!email.includes("@") || !email.includes(".")) {
+    document.getElementById("greska-email").textContent = "E-mail mora da ima @ i tačku.";
+    sveJeDobro = false;
+  }
+
+  if (!Number.isInteger(godina) || godina < 1920 || godina > 2012) {
+    document.getElementById("greska-godina").textContent = "Upiši godinu rođenja između 1920 i 2012.";
+    sveJeDobro = false;
+  }
+
+  if (izborTrke.value == "") {
+    document.getElementById("greska-trka").textContent = "Izaberi trku.";
+    sveJeDobro = false;
+  }
+
+  if (uzmiPol() == "") {
+    document.getElementById("greska-pol").textContent = "Izaberi pol.";
+    sveJeDobro = false;
+  }
+
+  if (!document.getElementById("uslovi").checked) {
+    document.getElementById("greska-uslovi").textContent = "Moraš da prihvatiš uslove učešća.";
+    sveJeDobro = false;
+  }
+
+  return sveJeDobro;
+}
+
+
+forma.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  if (!proveriFormu()) {
+    return;
+  }
+
+  poruka.className = "uspeh";
+  poruka.textContent = "Sve je dobro popunjeno!";
+});
+
+document.getElementById("obrisi-sve").addEventListener("click", function () {
+  forma.reset();
+  obrisiGreske();
+});

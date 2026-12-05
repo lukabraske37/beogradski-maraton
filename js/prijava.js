@@ -2,18 +2,22 @@ const forma = document.getElementById("forma");
 const izborTrke = document.getElementById("trka");
 const poruka = document.getElementById("poruka");
 
+let sveTrke = [];
+
 
 async function pokreni() {
   const link = new URLSearchParams(location.search);
-  const trke = await uzmiTrke();
 
-  if (trke == null) {
+  sveTrke = await uzmiTrke();
+
+  if (sveTrke == null) {
+    sveTrke = [];
     poruka.className = "greska";
     poruka.textContent = "Baza ne radi. Probaj kasnije.";
     return;
   }
 
-  for (const trka of trke) {
+  for (const trka of sveTrke) {
     izborTrke.innerHTML += `<option value="${trka.id}">${trka.naziv} (${lepDatum(trka.datum)})</option>`;
   }
 
@@ -24,6 +28,8 @@ async function pokreni() {
   if (link.get("izmeni")) {
     await popuniZaIzmenu(link.get("izmeni"));
   }
+
+  prikaziMapu();
 }
 
 
@@ -51,6 +57,36 @@ async function popuniZaIzmenu(id) {
 
   document.getElementById("majica").checked = prijava.majica;
   document.getElementById("uslovi").checked = true;
+}
+
+
+function nadjiTrku(id) {
+  for (const trka of sveTrke) {
+    if (trka.id == id) {
+      return trka;
+    }
+  }
+
+  return null;
+}
+
+function prikaziMapu() {
+  const kutija = document.getElementById("lokacija");
+  const trka = nadjiTrku(izborTrke.value);
+
+  if (trka == null) {
+    kutija.innerHTML = "";
+    kutija.style.display = "none";
+    return;
+  }
+
+  kutija.innerHTML = `
+    <p><strong>${trka.mesto}</strong></p>
+    <p>${lepDatum(trka.datum)} u ${lepoVreme(trka.vreme)}h</p>
+    <iframe class="mapa" src="${mapaZaStranicu(trka)}" loading="lazy" title="Mapa starta"></iframe>
+    <a href="${linkZaGoogleMaps(trka)}" target="_blank">Otvori u Google Maps</a>
+  `;
+  kutija.style.display = "flex";
 }
 
 
@@ -164,6 +200,9 @@ forma.addEventListener("submit", async function (e) {
 document.getElementById("obrisi-sve").addEventListener("click", function () {
   forma.reset();
   obrisiGreske();
+  prikaziMapu();
 });
+
+izborTrke.addEventListener("change", prikaziMapu);
 
 pokreni();

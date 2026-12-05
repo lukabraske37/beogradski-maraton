@@ -11,7 +11,9 @@ create table trke (
   cena int not null,
   datum date not null,
   vreme time not null,
-  mesto text not null
+  mesto text not null,
+  lat numeric(8,5) not null,
+  lng numeric(8,5) not null
 );
 
 
@@ -33,10 +35,12 @@ create index prijave_trka_id_idx on prijave(trka_id);
 
 -- PODACI: trke
 
-insert into trke (id, naziv, km, cena, datum, vreme, mesto) values
-  (1, 'Beogradski maraton', 42.2, 4000, '2027-04-25', '09:00', 'Beograd – Dom Narodne skupštine'),
-  (2, 'Beogradski polumaraton', 21.1, 3000, '2027-04-25', '09:00', 'Beograd – Dom Narodne skupštine'),
-  (3, 'Trka od 5 km', 5.0, 1000, '2027-04-25', '11:00', 'Beograd – Dom Narodne skupštine');
+insert into trke (id, naziv, km, cena, datum, vreme, mesto, lat, lng) values
+  (1, 'Beogradski maraton', 42.2, 4000, '2027-04-25', '09:00', 'Beograd – Dom Narodne skupštine', 44.8117, 20.4651),
+  (2, 'Beogradski polumaraton', 21.1, 3000, '2027-04-25', '09:00', 'Beograd – Dom Narodne skupštine', 44.8117, 20.4651),
+  (3, 'Trka od 5 km', 5.0, 1000, '2027-04-25', '11:00', 'Beograd – Dom Narodne skupštine', 44.8117, 20.4651),
+  (4, 'Novosadski maraton', 42.2, 3500, '2027-10-10', '10:00', 'Novi Sad – Trg slobode', 45.2551, 19.8452),
+  (5, 'Niški polumaraton', 21.1, 2500, '2027-05-16', '10:00', 'Niš – Niška tvrđava', 43.3247, 21.8958);
 
 
 -- PRAVILA: ko sme sta da radi

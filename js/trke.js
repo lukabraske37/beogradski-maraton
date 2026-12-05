@@ -21,6 +21,8 @@ async function prikaziTrke() {
           </div>
           <a class="btn small" href="prijava.html?trka=${trka.id}">Prijavi se</a>
         </div>
+        <iframe class="mapa" src="${mapaZaStranicu(trka)}" loading="lazy" title="Mapa starta"></iframe>
+        <a href="${linkZaGoogleMaps(trka)}" target="_blank">Otvori u Google Maps</a>
       </article>
     `;
   }

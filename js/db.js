@@ -72,3 +72,11 @@ function lepDatum(datum) {
 function lepoVreme(vreme) {
   return vreme.substring(0, 5);
 }
+
+function mapaZaStranicu(trka) {
+  return "https://maps.google.com/maps?q=" + trka.lat + "," + trka.lng + "&z=15&output=embed";
+}
+
+function linkZaGoogleMaps(trka) {
+  return "https://www.google.com/maps/search/?api=1&query=" + trka.lat + "," + trka.lng;
+}

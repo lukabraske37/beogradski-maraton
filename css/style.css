@@ -538,3 +538,24 @@ th {
 .gde {
   color: var(--siva);
 }
+
+/* ---------- mape ---------- */
+.mapa {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--tamna);
+  display: block;
+}
+
+.lokacija {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 2px solid var(--linija);
+  padding: 12px;
+  background: var(--papir);
+}
+
+.lokacija .mapa {
+  aspect-ratio: 16 / 9;
+}

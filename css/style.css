@@ -573,3 +573,72 @@ th {
   align-items: center;
   gap: 16px;
 }
+
+/* ---------- telefon ---------- */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 2px solid var(--tamna);
+  padding: 6px 14px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  section {
+    margin-top: 60px;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bib {
+    align-self: center;
+  }
+
+  .races li {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .km {
+    width: 100%;
+    font-size: 3.5rem;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .strip {
+    font-size: 1.2rem;
+  }
+
+  .cta {
+    padding: 30px 20px;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 0;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .form,
+  .kutija-poruka {
+    padding: 20px;
+  }
+}

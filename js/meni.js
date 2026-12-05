@@ -1,3 +1,7 @@
+function otvoriMeni() {
+  document.getElementById("meni").classList.toggle("open");
+}
+
 async function srediMeni() {
   const korisnik = await uzmiKorisnika();
   const link = document.getElementById("nalog");

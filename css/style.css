@@ -509,3 +509,26 @@ th {
 #poruka:empty {
   display: none;
 }
+
+/* ---------- trke ---------- */
+.kada {
+  color: var(--crvena);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.trka-vrh {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.trka-vrh .btn {
+  white-space: nowrap;
+}
+
+.gde {
+  color: var(--siva);
+}

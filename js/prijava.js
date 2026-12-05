@@ -3,6 +3,26 @@ const izborTrke = document.getElementById("trka");
 const poruka = document.getElementById("poruka");
 
 
+async function pokreni() {
+  const link = new URLSearchParams(location.search);
+  const trke = await uzmiTrke();
+
+  if (trke == null) {
+    poruka.className = "greska";
+    poruka.textContent = "Baza ne radi. Probaj kasnije.";
+    return;
+  }
+
+  for (const trka of trke) {
+    izborTrke.innerHTML += `<option value="${trka.id}">${trka.naziv} (${lepDatum(trka.datum)})</option>`;
+  }
+
+  if (link.get("trka")) {
+    izborTrke.value = link.get("trka");
+  }
+}
+
+
 function uzmiPol() {
   if (document.getElementById("pol-m").checked) {
     return "M";
@@ -82,3 +102,5 @@ document.getElementById("obrisi-sve").addEventListener("click", function () {
   forma.reset();
   obrisiGreske();
 });
+
+pokreni();

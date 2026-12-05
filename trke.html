@@ -22,28 +22,15 @@
   <h1>Trke</h1>
   <p class="podnaslov">Izaberi trku i prijavi se.</p>
 
-  <div class="grid">
-    <article class="card">
-      <h3>Maraton</h3>
-      <p>42.2 km · 4000 RSD</p>
-      <a class="btn small" href="prijava.html?trka=1">Prijavi se</a>
-    </article>
-
-    <article class="card">
-      <h3>Polumaraton</h3>
-      <p>21.1 km · 3000 RSD</p>
-      <a class="btn small" href="prijava.html?trka=2">Prijavi se</a>
-    </article>
-
-    <article class="card">
-      <h3>Trka od 5 km</h3>
-      <p>5 km · 1000 RSD</p>
-      <a class="btn small" href="prijava.html?trka=3">Prijavi se</a>
-    </article>
+  <div id="trke" class="grid">
+    <p>Učitavanje trka...</p>
   </div>
 </main>
 
 <footer class="site-footer">HZS 9.0 domaći zadatak · Beogradski maraton</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/db.js"></script>
+<script src="js/trke.js"></script>
 </body>
 </html>

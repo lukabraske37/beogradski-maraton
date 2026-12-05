@@ -19,8 +19,45 @@
 </header>
 
 <main>
-  <h1>Prijava na trku</h1>
-  <p class="podnaslov">Ovde će biti forma za prijavu.</p>
+  <h1 class="centar">Prijava na trku</h1>
+
+  <form id="forma" class="form">
+    <label>Ime i prezime
+      <input type="text" id="ime">
+    </label>
+
+    <label>E-mail
+      <input type="text" id="email">
+    </label>
+
+    <label>Godina rođenja
+      <input type="number" id="godina">
+    </label>
+
+    <label>Trka
+      <select id="trka">
+        <option value="">-- izaberi --</option>
+        <option value="1">Maraton</option>
+        <option value="2">Polumaraton</option>
+        <option value="3">Trka od 5 km</option>
+      </select>
+    </label>
+
+    <fieldset>
+      <legend>Pol</legend>
+      <label class="inline"><input type="radio" name="pol" id="pol-m" value="M"> Muški</label>
+      <label class="inline"><input type="radio" name="pol" id="pol-z" value="Ž"> Ženski</label>
+    </fieldset>
+
+    <label class="inline"><input type="checkbox" id="majica"> Želim majicu (jedna veličina)</label>
+
+    <label class="inline"><input type="checkbox" id="uslovi"> Prihvatam uslove učešća</label>
+
+    <div class="row">
+      <button type="submit" class="btn">Pošalji prijavu</button>
+      <button type="reset" class="btn ghost">Obriši sve</button>
+    </div>
+  </form>
 </main>
 
 <footer class="site-footer">HZS 9.0 domaći zadatak · Beogradski maraton</footer>

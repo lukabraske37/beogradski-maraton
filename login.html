@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nalog | Beogradski maraton</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">BG<span>MARATON</span></a>
+  <nav class="nav">
+    <a href="index.html">Početna</a>
+    <a href="trke.html">Trke</a>
+    <a href="prijava.html">Prijava</a>
+    <a href="prijave.html">Moje prijave</a>
+    <a href="login.html" id="nalog" class="active">Uloguj se</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="centar">Nalog</h1>
+
+  <div id="vec-ulogovan" class="kutija-poruka" style="display: none">
+    <p>Ulogovan si kao <strong id="moj-email"></strong>.</p>
+    <a class="btn" href="prijava.html">Prijavi se na trku</a>
+  </div>
+
+  <form id="forma-login" class="form" novalidate>
+    <p>Uloguj se ili napravi novi nalog. Lozinka mora da ima bar 6 znakova.</p>
+
+    <label>E-mail
+      <input type="text" id="email">
+      <small class="greska" id="greska-email"></small>
+    </label>
+
+    <label>Lozinka
+      <input type="password" id="lozinka">
+      <small class="greska" id="greska-lozinka"></small>
+    </label>
+
+    <div class="row">
+      <button type="submit" class="btn">Uloguj se</button>
+      <button type="button" class="btn ghost" id="dugme-registracija">Napravi nalog</button>
+    </div>
+
+    <p id="poruka"></p>
+  </form>
+</main>
+
+<footer class="site-footer">HZS 9.0 domaći zadatak · Beogradski maraton</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/db.js"></script>
+<script src="js/meni.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

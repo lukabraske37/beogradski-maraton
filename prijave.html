@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prijavljeni | Beogradski maraton</title>
+  <title>Moje prijave | Beogradski maraton</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,14 +14,20 @@
     <a href="index.html">Početna</a>
     <a href="trke.html">Trke</a>
     <a href="prijava.html">Prijava</a>
-    <a href="prijave.html" class="active">Prijavljeni</a>
+    <a href="prijave.html" class="active">Moje prijave</a>
+    <a href="login.html" id="nalog">Uloguj se</a>
   </nav>
 </header>
 
 <main>
-  <h1>Prijavljeni</h1>
+  <h1>Moje prijave</h1>
 
-  <div class="table-wrap">
+  <div id="nije-ulogovan" class="kutija-poruka" style="display: none">
+    <p>Uloguj se da vidiš svoje prijave.</p>
+    <a class="btn" href="login.html?nazad=prijave">Uloguj se</a>
+  </div>
+
+  <div class="table-wrap" id="tabela">
     <table>
       <thead>
         <tr>
@@ -45,6 +51,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/db.js"></script>
+<script src="js/meni.js"></script>
 <script src="js/prijave.js"></script>
 </body>
 </html>

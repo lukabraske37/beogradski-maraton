@@ -1,5 +1,21 @@
+function bezHtml(tekst) {
+  let rezultat = String(tekst);
+  rezultat = rezultat.replaceAll("&", "&amp;");
+  rezultat = rezultat.replaceAll("<", "&lt;");
+  rezultat = rezultat.replaceAll(">", "&gt;");
+  return rezultat;
+}
+
 async function prikaziPrijave() {
-  const prijave = await uzmiSvePrijave();
+  const korisnik = await uzmiKorisnika();
+
+  if (korisnik == null) {
+    document.getElementById("tabela").style.display = "none";
+    document.getElementById("nije-ulogovan").style.display = "flex";
+    return;
+  }
+
+  const prijave = await uzmiMojePrijave();
   const telo = document.getElementById("telo");
 
   if (prijave == null) {
@@ -8,7 +24,7 @@ async function prikaziPrijave() {
   }
 
   if (prijave.length == 0) {
-    telo.innerHTML = `<tr><td colspan="7">Još nema prijava. <a href="prijava.html">Dodaj prvu</a></td></tr>`;
+    telo.innerHTML = `<tr><td colspan="7">Još nemaš prijava. <a href="prijava.html">Prijavi se na trku</a></td></tr>`;
     return;
   }
 
@@ -25,8 +41,8 @@ async function prikaziPrijave() {
     html += `
       <tr>
         <td>${broj}</td>
-        <td>${prijava.ime}</td>
-        <td>${prijava.email}</td>
+        <td>${bezHtml(prijava.ime)}</td>
+        <td>${bezHtml(prijava.email)}</td>
         <td>${prijava.trke.naziv}</td>
         <td>${prijava.pol}</td>
         <td>${majica}</td>

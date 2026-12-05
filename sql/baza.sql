@@ -17,10 +17,11 @@ create table trke (
 );
 
 
--- TABELA: prijave (jedna trka ima vise prijava)
+-- TABELA: prijave (jedna trka ima vise prijava, jedan korisnik ima vise prijava)
 
 create table prijave (
   id bigint generated always as identity primary key,
+  korisnik_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   trka_id int not null references trke(id) on delete cascade,
   ime text not null,
   email text not null,
@@ -31,6 +32,7 @@ create table prijave (
 );
 
 create index prijave_trka_id_idx on prijave(trka_id);
+create index prijave_korisnik_id_idx on prijave(korisnik_id);
 
 
 -- PODACI: trke
@@ -51,17 +53,48 @@ alter table prijave enable row level security;
 create policy "svi vide trke" on trke
   for select to anon, authenticated using (true);
 
-create policy "svi vide prijave" on prijave
-  for select to anon, authenticated using (true);
+create policy "vidim svoje prijave" on prijave
+  for select to authenticated using (auth.uid() = korisnik_id);
 
-create policy "svi dodaju prijave" on prijave
-  for insert to anon, authenticated with check (true);
+create policy "dodajem svoje prijave" on prijave
+  for insert to authenticated with check (auth.uid() = korisnik_id);
 
-create policy "svi menjaju prijave" on prijave
-  for update to anon, authenticated using (true) with check (true);
+create policy "menjam svoje prijave" on prijave
+  for update to authenticated using (auth.uid() = korisnik_id) with check (auth.uid() = korisnik_id);
 
-create policy "svi brisu prijave" on prijave
-  for delete to anon, authenticated using (true);
+create policy "brisem svoje prijave" on prijave
+  for delete to authenticated using (auth.uid() = korisnik_id);
+
+
+-- BROJ SVIH PRIJAVA (za pocetnu stranu)
+
+create function public.broj_prijava()
+returns integer
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select count(*)::int from public.prijave;
+$$;
+
+
+-- NOV NALOG SE ODMAH POTVRDI (bez slanja mejla)
+
+create function public.potvrdi_email()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.email_confirmed_at = now();
+  return new;
+end;
+$$;
+
+create trigger potvrdi_email
+  before insert on auth.users
+  for each row execute function public.potvrdi_email();
 
 
 -- PRIMER UPITA: koliko ima prijava na svakoj trci

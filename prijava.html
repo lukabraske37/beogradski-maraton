@@ -14,12 +14,18 @@
     <a href="index.html">Početna</a>
     <a href="trke.html">Trke</a>
     <a href="prijava.html" class="active">Prijava</a>
-    <a href="prijave.html">Prijavljeni</a>
+    <a href="prijave.html">Moje prijave</a>
+    <a href="login.html" id="nalog">Uloguj se</a>
   </nav>
 </header>
 
 <main>
   <h1 id="naslov" class="centar">Prijava na trku</h1>
+
+  <div id="nije-ulogovan" class="kutija-poruka" style="display: none">
+    <p>Da bi se prijavio na trku, prvo se uloguj ili napravi nalog.</p>
+    <a class="btn" id="link-login" href="login.html">Uloguj se</a>
+  </div>
 
   <form id="forma" class="form" novalidate>
     <input type="hidden" id="id">
@@ -73,6 +79,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/db.js"></script>
+<script src="js/meni.js"></script>
 <script src="js/prijava.js"></script>
 </body>
 </html>

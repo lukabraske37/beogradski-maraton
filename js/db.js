@@ -15,16 +15,16 @@ async function uzmiTrke() {
 }
 
 async function uzmiBrojPrijava() {
-  const odgovor = await baza.from("prijave").select("id");
+  const odgovor = await baza.rpc("broj_prijava");
 
   if (odgovor.error) {
     return null;
   }
 
-  return odgovor.data.length;
+  return odgovor.data;
 }
 
-async function uzmiSvePrijave() {
+async function uzmiMojePrijave() {
   const odgovor = await baza.from("prijave").select("*, trke(naziv)").order("id");
 
   if (odgovor.error) {
@@ -61,6 +61,51 @@ async function izmeniPrijavu(id, prijava) {
 async function obrisiPrijavu(id) {
   const odgovor = await baza.from("prijave").delete().eq("id", id);
   return odgovor.error;
+}
+
+
+async function uzmiKorisnika() {
+  const odgovor = await baza.auth.getSession();
+
+  if (odgovor.data.session == null) {
+    return null;
+  }
+
+  return odgovor.data.session.user;
+}
+
+async function napraviNalog(email, lozinka) {
+  const odgovor = await baza.auth.signUp({
+    email: email,
+    password: lozinka
+  });
+
+  if (odgovor.error) {
+    return "Nalog nije napravljen. Probaj ponovo.";
+  }
+
+  if (odgovor.data.session == null) {
+    return "Taj e-mail već ima nalog. Klikni Uloguj se.";
+  }
+
+  return "";
+}
+
+async function ulogujSe(email, lozinka) {
+  const odgovor = await baza.auth.signInWithPassword({
+    email: email,
+    password: lozinka
+  });
+
+  if (odgovor.error) {
+    return "Pogrešan e-mail ili lozinka.";
+  }
+
+  return "";
+}
+
+async function odjaviSe() {
+  await baza.auth.signOut();
 }
 
 

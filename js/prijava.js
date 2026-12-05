@@ -6,7 +6,19 @@ let sveTrke = [];
 
 
 async function pokreni() {
+  const korisnik = await uzmiKorisnika();
   const link = new URLSearchParams(location.search);
+
+  if (korisnik == null) {
+    forma.style.display = "none";
+    document.getElementById("nije-ulogovan").style.display = "flex";
+
+    if (link.get("trka")) {
+      document.getElementById("link-login").href = "login.html?trka=" + link.get("trka");
+    }
+
+    return;
+  }
 
   sveTrke = await uzmiTrke();
 
